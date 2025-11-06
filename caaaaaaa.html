@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photography Portfolio</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #111;
+      color: white;
+      text-align: center;
+    }
+    header {
+      background: linear-gradient(135deg, #1f1c2c, #928dab);
+      padding: 20px;
+    }
+    nav {
+      background: #222;
+      padding: 10px;
+    }
+    nav a {
+      color: white;
+      margin: 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover { color: #ffcb74; }
+
+    marquee {
+      background: #333;
+      color: #ffcb74;
+      padding: 5px;
+      font-weight: bold;
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 200px;
+      border-radius: 10px;
+      transition: 0.4s;
+      object-fit: cover;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #928dab;
+    }
+
+    table {
+      width: 80%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      background: #1f1c2c;
+      color: white;
+    }
+    th, td {
+      border: 1px solid #928dab;
+      padding: 10px;
+    }
+    th { background-color: #333; }
+
+    form {
+      background: #1f1c2c;
+      padding: 20px;
+      border-radius: 10px;
+      width: 80%;
+      margin: 20px auto;
+      text-align: left;
+    }
+    form label {
+      display: block;
+      margin-top: 10px;
+    }
+    form input, form select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: none;
+    }
+    form button {
+      margin-top: 15px;
+      padding: 10px 15px;
+      background: #928dab;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    form button:hover { background: #ffcb74; color: black; }
+
+    footer {
+      background: #1f1c2c;
+      padding: 15px;
+      color: #ccc;
+      font-size: 0.9rem;
+      margin-top: 30px;
+    }
+
+    .faq {
+      width: 80%;
+      margin: 20px auto;
+      text-align: left;
+    }
+    .faq h3 { color: #ffcb74; margin-bottom: 10px; }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8rem; }
+      .gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>My Photography Portfolio</h1>
+    <p>Capturing moments from today... Creating memories for a lifetime.</p>
+  </header>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Gallery</a>
+    <a href="#">Contact</a>
+  </nav>
+
+  <marquee>Welcome to My Photography Portfolio by Ankit Pal — Explore, Capture & Enjoy!</marquee>
+
+  <main>
+    <h2>  Gallery Section</h2>
+    <section class="gallery">
+      <div class="photo"><img src="https://picsum.photos/300/200?random=1" alt="photo1"></div>
+      <div class="photo"><img src="https://picsum.photos/300/200?random=2" alt="photo2"></div>
+      <div class="photo"><img src="https://picsum.photos/300/200?random=3" alt="photo3"></div>
+      <div class="photo"><img src="https://picsum.photos/300/200?random=4" alt="photo4"></div>
+    </section>
+
+    <h2>  My Photography Skills</h2>
+    <ul style="list-style-type:square; text-align:left; width:80%; margin:auto;">
+      <li>Portrait Photography</li>
+      <li>Landscape Photography</li>
+      <li>Photo Editing</li>
+      <li>Lighting Techniques</li>
+    </ul>
+
+    <h2>  Workshop Schedule</h2>
+    <table>
+      <tr><th>Day</th><th>Topic</th><th>Time</th></tr>
+      <tr><td>Monday</td><td>Camera Basics</td><td>10 AM - 12 PM</td></tr>
+      <tr><td>Wednesday</td><td>Photo Editing</td><td>2 PM - 4 PM</td></tr>
+      <tr><td>Friday</td><td>Outdoor Photography</td><td>9 AM - 11 AM</td></tr>
+    </table>
+
+    <h2>  Contact Form</h2>
+    <form id="contactForm">
+      <label>Name:</label>
+      <input type="text" id="name" placeholder="Enter your name">
+
+      <label>Choose Category:</label>
+      <select id="category">
+        <option value="">--Select--</option>
+        <option>Student</option>
+        <option>Photographer</option>
+        <option>Visitor</option>
+      </select>
+
+      <label>Gender:</label>
+      <input type="radio" name="gender" value="Male"> Male
+      <input type="radio" name="gender" value="Female"> Female
+
+      <button type="button" onclick="validateForm()">Submit</button>
+    </form>
+
+    <div id="output" style="margin-top:10px; color:#ffcb74; font-weight:bold;"></div>
+
+    <h2>  FAQ Section</h2>
+    <div class="faq">
+      <h3>Q1. What is a Photography Portfolio?</h3>
+      <p>It’s a collection of a photographer’s best works to showcase skills and creativity.</p>
+
+      <h3>Q2. Can I download these photos?</h3>
+      <p>These are sample images for display purposes only.</p>
+    </div>
+  </main>
+
+  <footer>
+    <p> 2025 My Photography Portfolio | Designed by Ankit Pal</p>
+    <p id="datetime"></p>
+  </footer>
+
+  <script>
+    window.addEventListener("load", () => {
+      alert("Welcome to My Photography Portfolio by Ankit Pal!");
+    });
+    document.getElementById("datetime").innerText = "Current Date & Time: " + new Date().toLocaleString();
+    function validateForm() {
+      const name = document.getElementById("name").value;
+      const category = document.getElementById("category").value;
+      const gender = document.querySelector('input[name="gender"]:checked');
+
+      if (name === "" || category === "" || !gender) {
+        alert("Please fill all fields!");
+      } else {
+        document.getElementById("output").innerText =
+          `Thank you, ${name}! You are registered as a ${category}.`;
+      }
+    }
+  </script>
+</body>
+</html>
